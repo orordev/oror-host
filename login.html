@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>OROR HOST · تسجيل الدخول</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html, body { 
+            height: 100%; 
+            overflow-y: auto; 
+            overflow-x: hidden; 
+            -webkit-overflow-scrolling: touch;
+        }
+        body { 
+            font-family: 'Cairo', 'Orbitron', sans-serif; 
+            background: #0b0d17; 
+            color: #eef2ff; 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px 0;
+        }
+        .bg-glow { 
+            position: fixed; 
+            inset: 0; 
+            background: radial-gradient(circle at 20% 30%, rgba(255, 68, 192, 0.15), transparent 60%), 
+                        radial-gradient(circle at 85% 70%, rgba(180, 110, 255, 0.10), transparent 55%), 
+                        radial-gradient(circle at 60% 90%, rgba(0, 210, 255, 0.08), transparent 50%); 
+            z-index: -2; 
+            animation: auroraShift 15s ease-in-out infinite alternate; 
+        }
+        @keyframes auroraShift { 
+            from { opacity:0.7; } 
+            to { opacity:1; filter: hue-rotate(25deg); } 
+        }
+        .bg-grid { 
+            position: fixed; 
+            inset: 0; 
+            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); 
+            background-size: 40px 40px; 
+            z-index: -1; 
+        }
+        .particles { 
+            position: fixed; 
+            inset: 0; 
+            z-index: -1; 
+            overflow: hidden; 
+            pointer-events: none;
+        }
+        .particle { 
+            position: absolute; 
+            width: 2px; 
+            height: 2px; 
+            background: rgba(255, 68, 192, 0.5); 
+            border-radius: 50%; 
+            animation: float linear infinite; 
+        }
+        @keyframes float { 
+            0% { transform: translateY(100vh) translateX(0); opacity:0; } 
+            10% { opacity:1; } 
+            90% { opacity:0.5; } 
+            100% { transform: translateY(-10vh) translateX(40px); opacity:0; } 
+        }
+        .login-wrap { 
+            width: 100%; 
+            max-width: 440px; 
+            padding: 20px; 
+            animation: fadeInUp 0.6s ease; 
+            margin: auto;
+        }
+        @keyframes fadeInUp { 
+            from { opacity:0; transform:translateY(30px); } 
+            to { opacity:1; transform:translateY(0); } 
+        }
+        .login-card { 
+            background: rgba(10, 14, 34, 0.85); 
+            backdrop-filter: blur(24px); 
+            border: 1px solid rgba(255, 68, 192, 0.25); 
+            border-radius: 32px; 
+            padding: 40px 36px; 
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,68,192,0.08) inset; 
+            width: 100%;
+        }
+        .brand { text-align: center; margin-bottom: 32px; }
+        .brand-icon { 
+            width: 76px; height: 76px; 
+            background: linear-gradient(145deg, #1a0f2a, #0f0720); 
+            border: 1.5px solid rgba(255, 68, 192, 0.5); 
+            border-radius: 24px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 2.2rem; 
+            color: #ff66d0; 
+            margin: 0 auto 16px; 
+            box-shadow: 0 0 30px rgba(255,68,192,0.25), 0 0 60px rgba(180,110,255,0.10); 
+        }
+        .brand-name { 
+            font-family: 'Orbitron', sans-serif; 
+            font-size: 1.6rem; 
+            font-weight: 900; 
+            letter-spacing: 3px; 
+            background: linear-gradient(135deg, #ff44c0, #b46eff); 
+            -webkit-background-clip: text; 
+            background-clip: text; 
+            color: transparent; 
+        }
+        .brand-sub { font-size: 0.85rem; color: #8a8fb0; margin-top: 6px; }
+        .tabs { 
+            display: flex; 
+            gap: 8px; 
+            margin-bottom: 28px; 
+            background: rgba(255,255,255,0.02); 
+            border-radius: 40px; 
+            padding: 4px; 
+            border: 1px solid rgba(255,68,192,0.12); 
+        }
+        .tab-btn { 
+            flex: 1; 
+            padding: 10px; 
+            border-radius: 36px; 
+            border: none; 
+            background: none; 
+            color: #9ca3cf; 
+            font-family: 'Cairo', sans-serif; 
+            font-size: 0.88rem; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: all 0.25s; 
+        }
+        .tab-btn.active { 
+            background: linear-gradient(135deg, #ff44c0, #b46eff); 
+            color: white; 
+            box-shadow: 0 4px 18px rgba(255,68,192,0.35); 
+        }
+        .tab-btn:hover:not(.active) { 
+            background: rgba(255,255,255,0.05); 
+            color: #eef2ff; 
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-label { 
+            display: block; 
+            font-size: 0.8rem; 
+            color: #b0b8e0; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+        }
+        .form-input { 
+            width: 100%; 
+            padding: 13px 18px; 
+            background: rgba(255,255,255,0.03); 
+            border: 1px solid rgba(255,68,192,0.2); 
+            border-radius: 16px; 
+            color: #eef2ff; 
+            font-family: 'Cairo', sans-serif; 
+            font-size: 0.95rem; 
+            outline: none; 
+            transition: all 0.2s; 
+        }
+        .form-input:focus { 
+            border-color: #ff44c0; 
+            background: rgba(255,68,192,0.06); 
+            box-shadow: 0 0 0 4px rgba(255,68,192,0.08); 
+        }
+        .form-input::placeholder { color: #5a5f7a; }
+        .input-icon-wrap { position: relative; }
+        .input-icon-wrap .form-input { padding-right: 44px; }
+        .input-icon { 
+            position: absolute; 
+            right: 14px; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            color: #5a5f7a; 
+            font-size: 0.9rem; 
+            pointer-events: none;
+        }
+        .submit-btn { 
+            width: 100%; 
+            padding: 14px; 
+            background: linear-gradient(135deg, #ff44c0, #b46eff); 
+            border: none; 
+            border-radius: 16px; 
+            color: white; 
+            font-family: 'Cairo', sans-serif; 
+            font-size: 1rem; 
+            font-weight: 800; 
+            cursor: pointer; 
+            transition: all 0.25s; 
+            box-shadow: 0 6px 24px rgba(255,68,192,0.35); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px; 
+            margin-top: 8px; 
+        }
+        .submit-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 10px 32px rgba(255,68,192,0.50); 
+        }
+        .submit-btn:active { transform: translateY(0); }
+        .submit-btn:disabled { 
+            opacity: 0.6; 
+            cursor: not-allowed; 
+            transform: none; 
+        }
+        .alert { 
+            border-radius: 14px; 
+            padding: 12px 16px; 
+            font-size: 0.82rem; 
+            margin-bottom: 16px; 
+            display: none; 
+            align-items: center; 
+            gap: 10px; 
+        }
+        .alert.error { 
+            background: rgba(255, 70, 100, 0.10); 
+            border: 1px solid rgba(255, 70, 100, 0.25); 
+            color: #ff7a8a; 
+        }
+        .alert.success { 
+            background: rgba(136, 255, 187, 0.06); 
+            border: 1px solid rgba(136, 255, 187, 0.2); 
+            color: #88ffbb; 
+        }
+        .alert.show { 
+            display: flex; 
+            animation: alertIn 0.3s ease; 
+        }
+        @keyframes alertIn { 
+            from { opacity:0; transform:translateY(-8px); } 
+            to { opacity:1; transform:translateY(0); } 
+        }
+        .divider { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            margin: 20px 0; 
+            color: #5a5f7a; 
+            font-size: 0.75rem; 
+        }
+        .divider::before, .divider::after { 
+            content:''; 
+            flex:1; 
+            height:1px; 
+            background: rgba(255,68,192,0.10); 
+        }
+        .tg-btn { 
+            width: 100%; 
+            padding: 12px; 
+            background: rgba(0, 136, 204, 0.08); 
+            border: 1px solid rgba(0, 136, 204, 0.2); 
+            border-radius: 16px; 
+            color: #29b5e8; 
+            font-family: 'Cairo', sans-serif; 
+            font-size: 0.9rem; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: all 0.25s; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px; 
+            text-decoration: none; 
+        }
+        .tg-btn:hover { 
+            background: rgba(0, 136, 204, 0.15); 
+            border-color: rgba(0, 136, 204, 0.4); 
+            transform: translateY(-1px); 
+        }
+        .spinner-sm { 
+            width: 20px; 
+            height: 20px; 
+            border: 2.5px solid rgba(255,255,255,0.2); 
+            border-top-color: white; 
+            border-radius: 50%; 
+            animation: spin 0.7s linear infinite; 
+            display: none; 
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .footer-note { 
+            text-align: center; 
+            margin-top: 24px; 
+            font-size: 0.75rem; 
+            color: #5a5f7a; 
+        }
+        .footer-note a { 
+            color: #ff66d0; 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-family: 'Orbitron', sans-serif; 
+        }
+        .info-box { 
+            background: rgba(255,68,192,0.04); 
+            border: 1px solid rgba(255,68,192,0.12); 
+            border-radius: 16px; 
+            padding: 12px 16px; 
+            margin-bottom: 18px; 
+            font-size: 0.75rem; 
+            color: #b0b8e0; 
+            text-align: center; 
+        }
+        .info-box i { color: #ff66d0; margin-left: 6px; }
+        .features-list { 
+            background: rgba(255,68,192,0.04); 
+            border-radius: 16px; 
+            padding: 16px; 
+            margin-bottom: 20px; 
+            text-align: center; 
+            border: 1px solid rgba(255,68,192,0.06); 
+        }
+        .features-list h4 { 
+            color: #ff66d0; 
+            margin-bottom: 12px; 
+            font-size: 0.85rem; 
+        }
+        .features-list p { 
+            font-size: 0.7rem; 
+            color: #b0b8e0; 
+            line-height: 1.8; 
+        }
+        .oror-badge { 
+            display: inline-block; 
+            background: rgba(255,68,192,0.06); 
+            padding: 2px 12px; 
+            border-radius: 40px; 
+            border: 1px solid rgba(255,68,192,0.08); 
+            font-size: 0.7rem; 
+        }
+
+        /* تحسينات السحب */
+        .login-wrap {
+            overflow-y: visible;
+        }
+        .login-card {
+            overflow-y: visible;
+        }
+        #registerForm, #loginForm {
+            overflow-y: visible;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,68,192,0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,68,192,0.5);
+        }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 28px 20px; }
+            .brand-name { font-size: 1.3rem; }
+            .brand-icon { width: 60px; height: 60px; font-size: 1.8rem; }
+            .tab-btn { font-size: 0.75rem; padding: 8px; }
+        }
+        @media (max-height: 700px) {
+            .login-wrap { padding: 10px; }
+            .login-card { padding: 24px 20px; }
+            .brand { margin-bottom: 20px; }
+            .brand-icon { width: 56px; height: 56px; font-size: 1.5rem; margin-bottom: 10px; }
+            .brand-name { font-size: 1.2rem; }
+            .tabs { margin-bottom: 18px; }
+            .form-group { margin-bottom: 12px; }
+            .form-input { padding: 10px 16px; font-size: 0.85rem; }
+            .submit-btn { padding: 10px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<div class="particles" id="particles"></div>
+
+<div class="login-wrap">
+    <div class="login-card">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-crown"></i></div>
+            <div class="brand-name">OROR HOST</div>
+            <div class="brand-sub">منصة استضافة بوتات تيليجرام و Node.js</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+            </button>
+            <button class="tab-btn" id="registerTab" onclick="switchTab('register')">
+                <i class="fas fa-user-plus"></i> اشتراك جديد
+            </button>
+        </div>
+
+        <div class="alert" id="alert">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="alertMsg"></span>
+        </div>
+
+        <div id="loginForm">
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i> قم بتسجيل الدخول للوصول إلى لوحة التحكم
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> اسم المستخدم</label>
+                <div class="input-icon-wrap">
+                    <input type="text" class="form-input" id="loginUsername" placeholder="أدخل اسم المستخدم" autocomplete="username">
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-lock"></i> كلمة المرور</label>
+                <div class="input-icon-wrap">
+                    <input type="password" class="form-input" id="loginPassword" placeholder="أدخل كلمة المرور" autocomplete="current-password">
+                    <i class="fas fa-lock input-icon"></i>
+                </div>
+            </div>
+            <button class="submit-btn" id="loginBtn" onclick="doLogin()">
+                <span id="loginText"><i class="fas fa-sign-in-alt"></i> دخول</span>
+                <div class="spinner-sm" id="loginSpinner"></div>
+            </button>
+        </div>
+
+        <div id="registerForm" style="display:none;">
+            <div class="features-list">
+                <h4><i class="fas fa-gift"></i> مميزات الخطة المجانية</h4>
+                <p>✨ 500 GB مساحة تخزين | ✨ سيرفرين كحد أقصى | ✨ 256 MB رام | ✨ دعم Python و Node.js</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> اسم المستخدم</label>
+                <div class="input-icon-wrap">
+                    <input type="text" class="form-input" id="regUsername" placeholder="اختر اسم مستخدم (3 أحرف+)" autocomplete="off">
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-lock"></i> كلمة المرور</label>
+                <div class="input-icon-wrap">
+                    <input type="password" class="form-input" id="regPassword" placeholder="اختر كلمة مرور (4 أحرف+)" autocomplete="new-password">
+                    <i class="fas fa-lock input-icon"></i>
+                </div>
+            </div>
+            <button class="submit-btn" id="registerBtn" onclick="doRegister()">
+                <span id="registerText"><i class="fas fa-user-plus"></i> إنشاء حساب</span>
+                <div class="spinner-sm" id="registerSpinner"></div>
+            </button>
+
+            <div class="divider">أو تواصل معنا</div>
+            <a href="https://t.me/oror_1_1" target="_blank" class="tg-btn">
+                <i class="fab fa-telegram-plane" style="font-size:1.2rem;"></i>
+                تواصل مع الدعم @oror_1_1
+            </a>
+        </div>
+
+        <div class="footer-note">
+            <span class="oror-badge"><i class="fas fa-crown" style="color:#ff66d0;"></i> OROR HOST</span> &nbsp;|&nbsp; جميع الحقوق محفوظة © 2026
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== الجسيمات ==========
+    const container = document.getElementById('particles');
+    for(let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (5 + Math.random() * 14) + 's';
+        p.style.animationDelay = (Math.random() * 12) + 's';
+        p.style.width = p.style.height = (1 + Math.random() * 3) + 'px';
+        p.style.opacity = 0.2 + Math.random() * 0.8;
+        container.appendChild(p);
+    }
+
+    // ========== تبديل التبويبات ==========
+    function switchTab(tab) {
+        clearAlert();
+        if(tab === 'login') {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('loginTab').classList.add('active');
+            document.getElementById('registerTab').classList.remove('active');
+        } else {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+            document.getElementById('loginTab').classList.remove('active');
+            document.getElementById('registerTab').classList.add('active');
+        }
+    }
+
+    // ========== التنبيهات ==========
+    function showAlert(msg, type='error') {
+        const el = document.getElementById('alert');
+        const icon = el.querySelector('i');
+        el.className = `alert ${type} show`;
+        icon.className = `fas ${type==='success' ? 'fa-check-circle' : 'fa-exclamation-circle'}`;
+        document.getElementById('alertMsg').textContent = msg;
+        // إخفاء تلقائي بعد 5 ثوانٍ
+        clearTimeout(el._timeout);
+        el._timeout = setTimeout(() => { el.className = 'alert'; }, 5000);
+    }
+    function clearAlert() {
+        document.getElementById('alert').className = 'alert';
+    }
+
+    // ========== تحميل الأزرار ==========
+    function setLoading(btn, spinner, text, loading) {
+        document.getElementById(btn).disabled = loading;
+        document.getElementById(spinner).style.display = loading ? 'block' : 'none';
+        document.getElementById(text).style.display = loading ? 'none' : 'flex';
+    }
+
+    // ========== تسجيل الدخول ==========
+    async function doLogin() {
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+        if(!username || !password) { showAlert('⚠️ الرجاء إدخال اسم المستخدم وكلمة المرور'); return; }
+        clearAlert();
+        setLoading('loginBtn', 'loginSpinner', 'loginText', true);
+        try {
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username, password})
+            });
+            const data = await res.json();
+            if(data.success) {
+                showAlert('✅ مرحباً! جاري التحويل...', 'success');
+                setTimeout(() => window.location.href = data.redirect || '/', 800);
+            } else {
+                showAlert(data.message || '❌ بيانات غير صحيحة');
+                setLoading('loginBtn', 'loginSpinner', 'loginText', false);
+            }
+        } catch(e) {
+            showAlert('❌ خطأ في الاتصال بالخادم');
+            setLoading('loginBtn', 'loginSpinner', 'loginText', false);
+        }
+    }
+
+    // ========== التسجيل ==========
+    async function doRegister() {
+        const username = document.getElementById('regUsername').value.trim();
+        const password = document.getElementById('regPassword').value.trim();
+        if(!username || !password) { showAlert('⚠️ الرجاء إدخال جميع البيانات'); return; }
+        if(username.length < 3) { showAlert('⚠️ اسم المستخدم 3 أحرف على الأقل'); return; }
+        if(password.length < 4) { showAlert('⚠️ كلمة المرور 4 أحرف على الأقل'); return; }
+        clearAlert();
+        setLoading('registerBtn', 'registerSpinner', 'registerText', true);
+        try {
+            const res = await fetch('/api/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username, password})
+            });
+            const data = await res.json();
+            if(data.success) {
+                showAlert('✅ ' + (data.message || 'تم إنشاء حسابك بنجاح! يمكنك تسجيل الدخول الآن.'), 'success');
+                document.getElementById('regUsername').value = '';
+                document.getElementById('regPassword').value = '';
+                setTimeout(() => switchTab('login'), 1500);
+            } else {
+                showAlert('❌ ' + (data.message || 'فشل إنشاء الحساب'));
+            }
+        } catch(e) {
+            showAlert('❌ خطأ في الاتصال بالخادم');
+        }
+        setLoading('registerBtn', 'registerSpinner', 'registerText', false);
+    }
+
+    // ========== Enter ==========
+    document.addEventListener('keydown', e => {
+        if(e.key === 'Enter') {
+            const loginVisible = document.getElementById('loginForm').style.display !== 'none';
+            if(loginVisible) doLogin();
+            else doRegister();
+        }
+    });
+
+    // ========== التحقق من الجلسة ==========
+    fetch('/api/current_user').then(r => r.json()).then(d => {
+        if(d.success) window.location.href = d.is_admin ? '/admin' : '/dashboard';
+    }).catch(() => {});
+</script>
+</body>
+</html>
